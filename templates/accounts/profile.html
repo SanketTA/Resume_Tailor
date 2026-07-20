@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+<div class="profile-layout">
+  <section class="profile-panel card">
+    <h2>My Profile</h2>
+    <p class="form-subtitle">
+      Keep your contact details and links up to date for tailored resume recommendations.
+    </p>
+    <form method="POST" class="profile-form">
+      {% csrf_token %}
+      <div class="table-card">
+        <table class="profile-table">
+          <tr>
+            <th>Username</th>
+            <td>{{ user.username }}</td>
+          </tr>
+          <tr>
+            <th>First Name</th>
+            <td>{{ form.first_name }}</td>
+          </tr>
+          <tr>
+            <th>Last Name</th>
+            <td>{{ form.last_name }}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>{{ form.email }}</td>
+          </tr>
+          <tr>
+            <th>GitHub</th>
+            <td>{{ form.github }}</td>
+          </tr>
+          <tr>
+            <th>LinkedIn</th>
+            <td>{{ form.linkedin }}</td>
+          </tr>
+          <tr>
+            <th>Career Knowledge</th>
+            <td>
+              {{ form.career_knowledge }}
+              <p class="section-note">
+                Paste your complete professional background, projects, experience, skills, certifications, and achievements.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <th>Joined On</th>
+            <td>{{ user.created_at|date:"d M Y, h:i A" }}</td>
+          </tr>
+          <tr>
+            <th>Last Login</th>
+            <td>{{ user.last_login|date:"d M Y, h:i A" }}</td>
+          </tr>
+        </table>
+      </div>
+      <div class="profile-actions">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Dashboard</a>
+        <a href="{% url 'logout' %}" class="btn btn-ghost">Logout</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="profile-side">
+    <section class="card">
+      <h3>Profile status</h3>
+      <p class="section-note">Your profile data helps Resume Tailor generate better job-targeted recommendations. Add your details and career knowledge so every resume version feels current.</p>
+    </section>
+    <section class="card">
+      <h3>Need help?</h3>
+      <p class="section-note">Use the links below to keep your details in sync with your latest experience.</p>
+      <div class="highlight">Update your resume and career summary frequently for best results.</div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

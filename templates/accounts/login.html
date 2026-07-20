@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card card">
+    <h2>Login</h2>
+    <p class="form-subtitle">Access your resume workspace and continue refining your profile.</p>
+    <form method="POST" class="auth-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p class="form-footer">New here? <a href="{% url 'signup' %}">Create an account</a>.</p>
+  </div>
+</div>
+{% endblock %}

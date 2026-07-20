@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+  <section class="dashboard-header">
+    <h2>Welcome back, {{ user.username }}</h2>
+    <!-- <p>Your profile is ready for resume tailoring. Update your contact details or continue refining your job search assets with confidence.</p>
+    <div class="profile-actions">
+      <a href="{% url 'profile' %}" class="btn btn-primary">Edit Profile</a>
+      <a href="{% url 'logout' %}" class="btn btn-ghost">Logout</a>
+    </div> -->
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-panel">
+      <h3>Profile summary</h3>
+      <p class="profile-summary">This information is used to personalize your resume recommendations and keep your application details up to date.</p>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;">
+        <li><strong>Email</strong><br><span>{{ user.email }}</span></li>
+        <li><strong>GitHub</strong><br><span>{{ user.github }}</span></li>
+        <li><strong>LinkedIn</strong><br><span>{{ user.linkedin }}</span></li>
+      </ul>
+    </section>
+
+    <aside class="dashboard-panel">
+      <h3>Quick actions</h3>
+      <p class="profile-summary">Use these shortcuts to update your profile or save progress.</p>
+      <div class="profile-actions" style="flex-direction:column;align-items:flex-start;">
+        <a href="{% url 'profile' %}" class="btn btn-secondary">Edit profile details</a>
+        <a href="{% url 'logout' %}" class="btn btn-ghost">Logout of account</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Career-ready resume optimization</p>
+    <h1>Tailor your resume for every opportunity with confidence.</h1>
+    <p class="hero-copy-text">Resume Tailor helps job seekers build ATS-friendly resumes that highlight your strengths and speak directly to hiring teams.</p>
+    <div class="hero-actions">
+      <a href="{% url 'signup' %}" class="btn btn-primary">Get Started</a>
+      <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <strong>Smart keyword matching</strong>
+        Analyze job descriptions and align your resume to the role.
+      </div>
+      <div class="feature">
+        <strong>ATS-friendly formatting</strong>
+        Keep your resume sharp, readable, and ready to pass automated screening.
+      </div>
+      <div class="feature">
+        <strong>Fast, confident results</strong>
+        Update your resume in minutes with polished content suggestions.
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <h2>Ready to refine your next application?</h2>
+    <p>Sign up to save your profile and get one-click access to resume tuning tools.</p>
+  </div>
+</section>
+{% endblock %}
